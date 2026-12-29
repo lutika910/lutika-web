@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="Lutika OS is a lightweight, modern Linux desktop with Lutika ID sync, Aurora assistant, native apps, and a store for web apps.">
+  <title>Lutika OS — Built For You.</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b18;
+      --panel: #11182b;
+      --panel-2: #0d1324;
+      --text: #f5f7ff;
+      --muted: #abb6ce;
+      --line: rgba(255,255,255,.12);
+      --gradient: linear-gradient(105deg, #42a5ff, #765fff 68%, #d65bff);
+      --width: 1140px;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 12% 4%, rgba(23,86,220,.20), transparent 34rem),
+        radial-gradient(ellipse at 86% 28%, rgba(118,53,219,.14), transparent 32rem),
+        radial-gradient(ellipse at 50% 80%, rgba(32,120,255,.08), transparent 40rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.68 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(var(--width), calc(100% - 40px)); margin: auto; }
+
+    .header {
+      position: sticky; top: 0; z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8,11,24,.84);
+      backdrop-filter: blur(16px);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 760; }
+    .brand-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; background: var(--gradient); font-weight: 900; }
+    .links { display: flex; gap: 22px; color: var(--muted); font-size: .92rem; }
+    .links a:hover, .footer a:hover { color: #fff; }
+
+    .button {
+      display: inline-flex; min-height: 46px; align-items: center; justify-content: center;
+      gap: 9px; padding: 0 19px; border: 1px solid transparent; border-radius: 14px;
+      background: var(--gradient); color: #fff; font-weight: 700;
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .button.secondary { border-color: var(--line); background: rgba(255,255,255,.05); }
+    .menu { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: #fff; font-size: 1.1rem; }
+
+    .hero { padding: 86px 0 70px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; padding: 7px 13px; border: 1px solid rgba(132,139,255,.3);
+      border-radius: 999px; background: rgba(90,105,255,.10); color: #d4d7ff;
+      font-size: .84rem; font-weight: 700; letter-spacing: .02em;
+    }
+    h1 { margin: 20px auto 17px; font-size: clamp(3rem, 8vw, 6.2rem); line-height: .98; letter-spacing: -.07em; }
+    .shine { background: linear-gradient(100deg, #82c5ff, #a891ff 57%, #f095ff); color: transparent; background-clip: text; -webkit-background-clip: text; }
+    .hero-copy { max-width: 720px; margin: auto; color: var(--muted); font-size: clamp(1rem, 2vw, 1.17rem); }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 28px 0 40px; }
+
+    .screen {
+      max-width: 1040px; margin: auto; padding: 8px;
+      border: 1px solid rgba(255,255,255,.16); border-radius: 20px;
+      background: linear-gradient(135deg, rgba(74,160,255,.22), rgba(174,84,255,.13));
+      box-shadow: 0 35px 100px rgba(0,0,0,.42);
+    }
+    .screen img { width: 100%; border-radius: 13px; }
+
+    section { padding: 78px 0; }
+    .section-title { max-width: 780px; margin: 0 auto 40px; text-align: center; }
+    .section-title h2, .copy h2, .download h2 { margin: 12px 0; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.08; letter-spacing: -.055em; }
+    .section-title p, .copy p { color: var(--muted); }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .feature {
+      padding: 23px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+    }
+    .feature .symbol {
+      display: grid; width: 43px; height: 43px; place-items: center; margin-bottom: 16px;
+      border-radius: 14px; background: rgba(119,105,255,.16); color: #c2b5ff; font-size: 1.2rem;
+    }
+    .feature h3 { margin: 0 0 7px; font-size: 1.08rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+    .showcase { display: grid; grid-template-columns: 1fr 1.08fr; align-items: center; gap: 48px; margin-top: 58px; }
+    .showcase.reverse { grid-template-columns: 1.08fr 1fr; }
+    .copy h2 { margin-top: 14px; }
+    .copy p { margin-bottom: 16px; }
+    .shot {
+      overflow: hidden; padding: 7px; border: 1px solid var(--line);
+      border-radius: 19px; background: var(--panel); box-shadow: 0 25px 70px rgba(0,0,0,.32);
+    }
+    .shot img { width: 100%; border-radius: 12px; background: var(--panel-2); }
+
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; padding: 0; list-style: none; }
+    .pill-list li {
+      padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255,255,255,.035); color: #dce3f5; font-size: .88rem;
+    }
+
+    .sync-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 12px; margin: 22px 0; padding: 0; list-style: none; }
+    .sync-list li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.035); color: #dce3f5; font-size: .91rem; }
+    .sync-list li::before { content: "✓"; margin-right: 9px; color: #8fbdff; }
+
+    .pane-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; }
+    .pane {
+      padding: 20px; border: 1px solid var(--line); border-radius: 18px;
+      background: rgba(255,255,255,.03);
+    }
+    .pane h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .pane p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+    .table-wrap { overflow-x: auto; margin-top: 26px; border: 1px solid var(--line); border-radius: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: rgba(255,255,255,.04); color: #dfe5f7; font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    td { color: var(--muted); }
+    td strong { color: var(--text); }
+
+    .note { color: #8995b0 !important; font-size: .87rem; }
+    .callout {
+      margin-top: 26px; padding: 18px 20px; border: 1px solid rgba(255,159,10,.28);
+      border-radius: 16px; background: rgba(255,159,10,.07); color: #e8d7b6; font-size: .92rem;
+    }
+
+    /* Requirements */
+    .req-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 34px; }
+    .req-card {
+      padding: 26px; border: 1px solid var(--line); border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+    }
+    .req-card h3 { margin: 0 0 14px; font-size: 1.15rem; }
+    .req-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .req-card li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.035); color: var(--muted); font-size: .93rem; }
+    .req-card li strong { color: var(--text); }
+
+    .download {
+      padding: clamp(30px, 6vw, 62px); border: 1px solid rgba(149,139,255,.25);
+      border-radius: 27px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(92,109,255,.24), transparent 28rem), var(--panel);
+      text-align: center;
+    }
+    .download p { max-width: 680px; margin: 0 auto 23px; color: var(--muted); }
+
+    .footer { padding: 27px 0; border-top: 1px solid var(--line); color: #8792ac; font-size: .88rem; }
+    .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .footer-links { display: flex; gap: 20px; }
+
+    @media (max-width: 900px) {
+      .pane-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 780px) {
+      .links {
+        position: absolute; top: 71px; left: 0; right: 0; display: none;
+        padding: 19px 22px; border-bottom: 1px solid var(--line); background: #0b1020;
+      }
+      .links.open { display: flex; flex-direction: column; gap: 16px; }
+      .nav > .button { display: none; }
+      .menu { display: block; }
+      .feature-grid, .pane-grid, .req-grid { grid-template-columns: 1fr 1fr; }
+      .showcase, .showcase.reverse { grid-template-columns: 1fr; gap: 22px; }
+    }
+    @media (max-width: 520px) {
+      .container { width: calc(100% - 28px); }
+      .hero { padding: 62px 0 48px; }
+      section { padding: 58px 0; }
+      .feature-grid, .pane-grid, .req-grid { grid-template-columns: 1fr; }
+      .actions { flex-direction: column; }
+      .sync-list { grid-template-columns: 1fr; }
+      .footer-row { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="brand-icon">L</span> Lutika OS</a>
+
+      <nav class="links" id="links" aria-label="Main navigation">
+        <a href="#desktop">Desktop</a>
+        <a href="#settings">Settings</a>
+        <a href="#lutika-id">Lutika ID</a>
+        <a href="#sync">Sync</a>
+        <a href="#aurora">Aurora</a>
+        <a href="#store">Store</a>
+        <a href="#apps">Apps</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#download">Explore</a>
+      </nav>
+
+      <a class="button" href="#download">Explore Lutika <span aria-hidden="true">→</span></a>
+      <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Built For You.</span>
+        <h1>Your Lutika.<br><span class="shine">Your way.</span></h1>
+        <p class="hero-copy">
+          A lightweight, modern Linux desktop with its own System Settings, Lutika ID, encrypted sync,
+          Aurora assistant, native everyday apps, and a store that installs web apps as desktop apps.
+        </p>
+        <div class="actions">
+          <a class="button" href="#desktop">Explore the experience <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#store">See Lutika Store</a>
+        </div>
+
+        <div class="screen">
+          <img src="assets/lutika-desktop.png"
+               alt="Lutika OS desktop with colorful dock, workspace pills, and a blue-purple wallpaper"
+               onerror="this.alt='Add assets/lutika-desktop.png'; this.style.opacity=.15">
+        </div>
+      </div>
+    </section>
+
+    <!-- DESKTOP -->
+    <section id="desktop">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">The Lutika experience</span>
+          <h2>A desktop with its own <span class="shine">character.</span></h2>
+          <p>
+            Lutika OS is built to feel cohesive from first boot: one visual language, one dock,
+            one settings app, one identity system, and a set of everyday tools that all work together —
+            without making the desktop heavy.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">◉</div>
+            <h3>Light & dark modes</h3>
+            <p>Switch the whole desktop between coordinated light and dark styles with one click, with live preview in Settings.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">▦</div>
+            <h3>Workspaces & top bar</h3>
+            <p>Workspace pills, clock, weather, network, Bluetooth, volume, and battery live in one compact top bar.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">▣</div>
+            <h3>Custom dock</h3>
+            <p>A pinned app dock with rounded icons, custom visual theme, and per-user order that new users inherit automatically.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">◈</div>
+            <h3>Rounded windows & smooth motion</h3>
+            <p>Rounded corners, soft shadows, and desktop compositing start only after the panel and desktop are ready, so login stays clean.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">✦</div>
+            <h3>First-login experience</h3>
+            <p>A welcome screen and first-run feature tour appear once for each new user, then stay out of the way.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">↗</div>
+            <h3>Built for modest hardware</h3>
+            <p>Designed to run smoothly on older laptops while keeping a modern, premium look.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">System Settings for Lutika</span>
+          <h2>One place for the whole <span class="shine">desktop.</span></h2>
+          <p>
+            A native settings app with search, glass cards, and focused panes — no terminal needed
+            for everyday changes.
+          </p>
+        </div>
+
+        <div class="showcase">
+          <div class="copy">
+            <h2>Real settings, wired to the system.</h2>
+            <p>
+              Every pane controls real desktop behavior: network connections, Bluetooth and printers,
+              Night Shift and power, appearance and wallpaper, installed apps, sound and notifications,
+              keyboard and mouse, users, device name, date and time.
+            </p>
+            <ul class="pill-list">
+              <li>Network & Internet</li>
+              <li>Bluetooth & Printers</li>
+              <li>Night Shift & Power</li>
+              <li>Appearance & Wallpaper</li>
+              <li>Installed Apps</li>
+              <li>Sound & Notifications</li>
+              <li>Keyboard & Mouse</li>
+              <li>Users & Groups</li>
+              <li>Device Name</li>
+              <li>Date & Time</li>
+              <li>About</li>
+            </ul>
+          </div>
+          <div class="shot">
+            <img src="assets/lutika-settings.png"
+                 alt="System Settings for Lutika showing sidebar and General pane"
+                 onerror="this.alt='Add assets/lutika-settings.png'; this.style.opacity=.15">
+          </div>
+        </div>
+
+        <div class="pane-grid">
+          <div class="pane">
+            <h3>Network & Internet</h3>
+            <p>Scan and connect to Wi-Fi, see Ethernet status, and open advanced connection settings for VPN, static IP, and proxies.</p>
+          </div>
+          <div class="pane">
+            <h3>Bluetooth & Printers</h3>
+            <p>Toggle Bluetooth, connect or forget paired devices, scan nearby devices, and manage printers with set-default and add-printer actions.</p>
+          </div>
+          <div class="pane">
+            <h3>Night Shift & Power</h3>
+            <p>Warm screen colours with a warmth slider and schedule, and control display-off timers, lid behavior, and the power button action.</p>
+          </div>
+          <div class="pane">
+            <h3>Appearance & Wallpaper</h3>
+            <p>Switch light and dark mode in one click, and choose from built-in wallpapers — available even without signing in.</p>
+          </div>
+          <div class="pane">
+            <h3>Installed Apps</h3>
+            <p>Shows installed apps by type, greys out system apps for safety, and uninstalls user apps without freezing the window.</p>
+          </div>
+          <div class="pane">
+            <h3>Sound & Notifications</h3>
+            <p>Volume and mute controls, Do Not Disturb, banner duration, and a test notification button.</p>
+          </div>
+          <div class="pane">
+            <h3>Keyboard & Mouse</h3>
+            <p>Key repeat delay and rate, input layout, shortcuts, tracking speed, natural scrolling, tap-to-click, and left-handed mode.</p>
+          </div>
+          <div class="pane">
+            <h3>Users & Groups</h3>
+            <p>Your Lutika ID profile, local username, sync status, Edit Profile, password change, and Add User for online or offline accounts.</p>
+          </div>
+          <div class="pane">
+            <h3>Device Name & About</h3>
+            <p>Rename the computer for the network and Bluetooth, and view OS, processor, memory, kernel, and desktop details.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LUTIKA ID -->
+    <section id="lutika-id">
+      <div class="container">
+        <div class="showcase">
+          <div class="copy">
+            <span class="eyebrow">Lutika ID</span>
+            <h2>Your Lutika setup can follow you.</h2>
+            <p>
+              Lutika ID is a native account system: a username with a fixed Lutika domain, live availability
+              check, email verification to your real Gmail or Outlook address, and a profile picture synced
+              across devices.
+            </p>
+            <ul class="sync-list">
+              <li>Username with live check</li>
+              <li>Gmail / Outlook OTP</li>
+              <li>Strong password hashing</li>
+              <li>28 built-in avatars</li>
+              <li>Photo upload</li>
+              <li>Edit Profile</li>
+              <li>Forgot Password</li>
+              <li>Account deletion</li>
+            </ul>
+            <p class="note">
+              Passwords are stored only as irreversible hashes. Verification codes are delivered securely
+              to your contact email.
+            </p>
+          </div>
+          <div class="shot">
+            <img src="assets/lutika-id.png"
+                 alt="Lutika ID signup with fixed username domain, avatar picker, and live username check"
+                 onerror="this.alt='Add assets/lutika-id.png'; this.style.opacity=.15">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYNC -->
+    <section id="sync">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Lutika ID Sync</span>
+          <h2>Your settings, encrypted and in sync.</h2>
+          <p>
+            A lightweight background service checks for changes every minute and syncs only what changed.
+            Data stored on the server is encrypted at rest.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>What syncs</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Appearance & wallpaper</strong></td>
+                <td>Light/dark mode, Night Shift settings, and system wallpapers.</td>
+              </tr>
+              <tr>
+                <td><strong>Calendar</strong></td>
+                <td>Events with title, time, colour, and notes.</td>
+              </tr>
+              <tr>
+                <td><strong>Clock</strong></td>
+                <td>Alarms and world clocks. Timers and snoozes stay local to each device.</td>
+              </tr>
+              <tr>
+                <td><strong>Personal preferences</strong></td>
+                <td>Personal choices saved by Settings.</td>
+              </tr>
+              <tr>
+                <td><strong>Aurora history</strong></td>
+                <td>Your Aurora conversations, ready on your other signed-in devices.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Wallpaper note:</strong> only wallpapers that ship with Lutika OS are synced, so every
+          device has the same file. Personal photos in your home folder are intentionally never uploaded.
+        </div>
+
+        <div class="showcase reverse">
+          <div class="shot">
+            <img src="assets/lutika-sync.png"
+                 alt="Terminal showing Lutika sync pulled all data groups"
+                 onerror="this.alt='Add assets/lutika-sync.png'; this.style.opacity=.15">
+          </div>
+          <div class="copy">
+            <h2>Push, pull, verify.</h2>
+            <p>
+              Sync reports exactly what happened for each group, and Settings shows when the last sync
+              succeeded. Signing in on a new device pulls your saved setup automatically.
+            </p>
+            <p class="note">
+              Logging out and back into the same local account keeps your local files; a pull happens on a
+              new user, a second device, or after clearing local sync state.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AURORA -->
+    <section id="aurora">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Aurora</span>
+          <h2>An assistant that runs everyday commands <span class="shine">locally.</span></h2>
+          <p>
+            Most requests never touch an AI model. Lutika’s built-in rules handle everyday actions
+            instantly; open questions go through your chosen AI backend.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">⚡</div>
+            <h3>Instant local commands</h3>
+            <p>Open apps, change settings, volume, dark mode, Wi-Fi, Bluetooth, timers, alarms, calendar, notes, files, and system info.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">🌦</div>
+            <h3>Real-life answers without AI</h3>
+            <p>Weather, Wikipedia facts, dictionary definitions, currency conversion, unit conversion, world time, and calculator.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">🧠</div>
+            <h3>AI only when needed</h3>
+            <p>Open questions use a local AI backend or your Lutika ID server, and the assistant can only request validated actions.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">🎙</div>
+            <h3>Optional voice</h3>
+            <p>Offline speech recognition, optional wake word, and spoken replies are available when voice support is installed.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">🕘</div>
+            <h3>History that syncs</h3>
+            <p>Conversations stay on your computer and sync through Lutika ID to your other devices.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">🔒</div>
+            <h3>Safe actions</h3>
+            <p>Arguments are validated before anything runs, and risky actions like shutting down or deleting alarms ask for confirmation first.</p>
+          </article>
+        </div>
+
+        <div class="showcase">
+          <div class="copy">
+            <h2>What you can say</h2>
+            <ul class="pill-list">
+              <li>set a timer for 10 minutes</li>
+              <li>what’s on my calendar today?</li>
+              <li>dark mode</li>
+              <li>what’s the weather?</li>
+              <li>tell me a fun fact</li>
+              <li>open settings appearance</li>
+              <li>set an alarm for 7 am</li>
+              <li>volume 30</li>
+              <li>screenshot</li>
+              <li>convert 10 USD to INR</li>
+            </ul>
+            <p class="note">Natural phrasing works; the assistant normalises spacing, spoken numbers, and common mishearings.</p>
+          </div>
+          <div class="shot">
+            <img src="assets/lutika-aurora.png"
+                 alt="Aurora assistant window with animated orb, greeting, suggestion chips, and input bar"
+                 onerror="this.alt='Add assets/lutika-aurora.png'; this.style.opacity=.15">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORE -->
+    <section id="store">
+      <div class="container">
+        <div class="showcase">
+          <div class="copy">
+            <span class="eyebrow">Lutika Store</span>
+            <h2>Web apps, ready for your desktop.</h2>
+            <p>
+              Lutika Store installs Progressive Web Apps as desktop apps. Each one gets its own window
+              and dock entry, while the store itself is protected by your Lutika ID.
+            </p>
+            <p>
+              Browse categories such as AI, Development, Work, Office, Messaging, Social Media,
+              Entertainment, Music, and Media — including ChatGPT, Claude, Google Gemini, DeepSeek,
+              Google Docs, Gmail, Outlook Web, OneDrive, Microsoft 365, and Proton Mail.
+            </p>
+            <p class="note">
+              These are web apps, not bundled desktop copies. Offline support and features depend on each service.
+            </p>
+          </div>
+          <div class="shot">
+            <img src="assets/lutika-store.png"
+                 alt="Lutika Store with categories and Office apps"
+                 onerror="this.alt='Add assets/lutika-store.png'; this.style.opacity=.15">
+          </div>
+        </div>
+
+        <div class="showcase reverse">
+          <div class="shot">
+            <img src="assets/lutika-m365.png"
+                 alt="Microsoft 365 running in its own window on Lutika OS"
+                 onerror="this.alt='Add assets/lutika-m365.png'; this.style.opacity=.15">
+          </div>
+          <div class="copy">
+            <span class="eyebrow">A familiar web, at home on Lutika</span>
+            <h2>Launch a service in its own window.</h2>
+            <p>
+              Open a web app from Lutika like any desktop app. Its window stays focused on that service,
+              and it appears in the app launcher and dock.
+            </p>
+            <a class="button secondary" href="#download">Explore Lutika <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPS -->
+    <section id="apps">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Built-in apps</span>
+          <h2>Everyday tools, already <span class="shine">there.</span></h2>
+          <p>
+            Lutika ships with the apps people actually open every day — all following the same light and
+            dark style and, where supported, syncing through Lutika ID.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">◷</div>
+            <h3>Clock</h3>
+            <p>Alarms, world clocks, timer, and stopwatch, with built-in ringtones and custom audio support. Alarms ring even when the window is closed.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">▦</div>
+            <h3>Calendar</h3>
+            <p>Month view with local events, colours, notes, jump-to-date, and search. Events sync through Lutika ID.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">÷</div>
+            <h3>Calculator</h3>
+            <p>A clean, rounded modern calculator with history and a light/dark toggle.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">▣</div>
+            <h3>Media & Image Viewer</h3>
+            <p>A local music/media player with playlist, waveforms, and picture-in-picture, plus a fast image viewer.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">🛡</div>
+            <h3>Lutika Guard</h3>
+            <p>Parental controls with PIN protection, app hiding, website blocking, bedtime lock, and an audit log.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol" aria-hidden="true">🎉</div>
+            <h3>Welcome & Tour</h3>
+            <p>A first-login welcome flow for Lutika ID, plus a one-time feature tour with screenshots for new users.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REQUIREMENTS -->
+    <section id="requirements">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Hardware requirements</span>
+          <h2>Runs on modest <span class="shine">hardware.</span></h2>
+          <p>
+            Lutika OS is designed to stay lightweight and responsive. Here is what you need at minimum,
+            and what gives the best experience.
+          </p>
+        </div>
+
+        <div class="req-grid">
+          <div class="req-card">
+            <h3>Minimum requirements</h3>
+            <ul>
+              <li><span>Processor</span><strong>Single-core 2 GHz</strong></li>
+              <li><span>Memory</span><strong>2 GB RAM</strong></li>
+              <li><span>Storage</span><strong>20–30 GB free space</strong></li>
+            </ul>
+          </div>
+          <div class="req-card">
+            <h3>Recommended</h3>
+            <ul>
+              <li><span>Processor</span><strong>Dual-core processor</strong></li>
+              <li><span>Memory</span><strong>4 GB RAM</strong></li>
+              <li><span>Storage</span><strong>SSD</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section id="download">
+      <div class="container">
+        <div class="download">
+          <span class="eyebrow">Lutika OS</span>
+          <h2>Built For You.</h2>
+          <p>
+            Explore the desktop, Lutika ID, sync, Aurora, and the store. Add your current release details
+            and verified installation instructions here before publishing.
+          </p>
+
+          <!-- Replace # with the real download page or ISO link. -->
+          <a class="button" href="#">Download Lutika OS <span aria-hidden="true">↓</span></a>
+          <p class="note">Replace this button and add verified version and installation instructions before publishing.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <span>© <span id="year"></span> Lutika OS</span>
+      <div class="footer-links">
+        <a href="#desktop">Desktop</a>
+        <a href="#settings">Settings</a>
+        <a href="#lutika-id">Lutika ID</a>
+        <a href="#store">Store</a>
+        <a href="#requirements">Requirements</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menu = document.getElementById("menu");
+    const links = document.getElementById("links");
+
+    menu.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      menu.textContent = open ? "✕" : "☰";
+    });
+
+    links.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        links.classList.remove("open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.setAttribute("aria-label", "Open navigation");
+        menu.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
